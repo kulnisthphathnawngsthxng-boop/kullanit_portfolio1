@@ -1,0 +1,312 @@
+
+/* =================================
+   ETHEREAL CHINESE FANTASY
+   Spring Breeze & Mist
+   ================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap');
+
+/* COLOR PALETTE */
+:root {
+    --bg: #dce8e8;
+    --white: #f5f8f6;
+    --ice: #e8f0ef;
+    --blue: #789eaa;
+    --teal: #527d88;
+    --dark: #354c55;
+    --silver: #aabdc0;
+    --accent: #c47b58;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Kanit', sans-serif;
+    font-weight: 300;
+    color: var(--dark);
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255,255,255,.95),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(127,169,177,.35),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #e5eeee,
+            #c8dce0,
+            #edf1ed
+        );
+
+    background-attachment: fixed;
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    min-height: 90vh;
+
+    margin: 40px auto;
+    padding: 35px;
+
+    text-align: center;
+
+    background: rgba(247, 251, 249, 0.78);
+
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 18px;
+
+    box-shadow:
+        0 10px 35px rgba(70, 105, 113, .12),
+        0 25px 65px rgba(75, 105, 115, .12);
+
+    backdrop-filter: blur(12px);
+}
+
+/* NAVIGATION */
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding: 20px 0 30px;
+}
+
+/* MENU BUTTON */
+.menu a {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    display: inline-block;
+
+    padding: 11px 23px;
+
+    color: #526b73;
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 400;
+
+    border: 1px solid rgba(120,158,170,.4);
+    border-radius: 8px;
+
+    background: rgba(255,255,255,.45);
+
+    transition:
+        transform .35s ease,
+        color .35s ease,
+        background .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+/* LIGHT SWEEP */
+.menu a::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: -130%;
+
+    width: 80%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,.8),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    transition: left .65s ease;
+
+    z-index: -1;
+}
+
+/* HOVER */
+.menu a:hover {
+    color: #ffffff;
+
+    background: #7196a0;
+
+    border-color: #7196a0;
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 7px 18px rgba(78, 120, 132, .25),
+        0 2px 5px rgba(78, 120, 132, .12);
+}
+
+.menu a:hover::before {
+    left: 150%;
+}
+
+/* CLICK ANIMATION */
+.menu a:active {
+    transform: translateY(-1px) scale(.96);
+
+    box-shadow:
+        0 2px 5px rgba(78,120,132,.2);
+}
+
+/* DIVIDER */
+hr {
+    width: 80%;
+    height: 1px;
+
+    margin: 10px auto 40px;
+
+    border: none;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #9bb8bd,
+        #d2dfe0,
+        #9bb8bd,
+        transparent
+    );
+}
+
+/* MAIN IMAGE */
+.container img {
+    display: block;
+
+    width: 65%;
+    max-width: 480px;
+    height: auto;
+
+    margin: 25px auto 35px;
+
+    border: 3px solid rgba(255,255,255,.9);
+    border-radius: 12px;
+
+    box-shadow:
+        0 8px 20px rgba(54, 91, 102, .16),
+        0 20px 40px rgba(54, 91, 102, .12);
+
+    transition:
+        transform .5s ease,
+        box-shadow .5s ease;
+}
+
+/* IMAGE HOVER */
+.container img:hover {
+    transform: scale(1.025);
+
+    box-shadow:
+        0 12px 30px rgba(54, 91, 102, .23),
+        0 25px 50px rgba(54, 91, 102, .15);
+}
+
+/* HEADING */
+h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 500;
+
+    letter-spacing: 1px;
+
+    color: #496671;
+
+    margin: 25px 0 15px;
+
+    /* ไม่มี Text Glow */
+    text-shadow: none;
+}
+
+/* DECORATIVE LINE */
+.line {
+    width: 180px;
+    height: 2px;
+
+    margin: 25px auto 45px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #7196a0,
+        #b7cdd0,
+        #7196a0,
+        transparent
+    );
+}
+
+/* FOOTER */
+footer {
+    margin-top: 40px;
+    padding: 25px 10px;
+
+    color: #728a90;
+
+    font-size: 14px;
+    font-weight: 300;
+
+    letter-spacing: .5px;
+
+    border-top: 1px solid rgba(120,158,170,.25);
+
+    text-shadow: none;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 768px) {
+
+    .container {
+        width: 94%;
+        margin: 15px auto;
+        padding: 20px 12px;
+    }
+
+    .menu {
+        gap: 8px;
+    }
+
+    .menu a {
+        font-size: 13px;
+        padding: 9px 13px;
+    }
+
+    .container img {
+        width: 90%;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    hr {
+        width: 90%;
+    }
+}
+
+/* REDUCE MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
